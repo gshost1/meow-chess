@@ -1,0 +1,760 @@
+{
+  "status": "completed",
+  "models": [
+    "typesafe-ai/jev",
+    "openai/gpt-4.1-mini"
+  ],
+  "grant": {
+    "requestedMinutes": 600,
+    "maxRequests": 40,
+    "maxUsd": 1,
+    "status": "active",
+    "auth_header": "Authorization",
+    "created_at": "2026-10-11T05:32:38Z",
+    "expires_at": "2026-10-11T15:32:38Z",
+    "host": "ai-gateway.vercel.sh",
+    "max_requests": 40,
+    "max_usd": 1,
+    "methods.0": "GET",
+    "methods.1": "POST",
+    "requests": 0,
+    "task": "Compare Jev and a chat LLM for Meow Chess quizzes using game positions",
+    "usd": 0,
+    "requestsMade": 29,
+    "usdSpentTotal": 0.0082,
+    "usdJevPerCallCostSum": 0.000287,
+    "postRunNote": "requests/usd above are the mint-time snapshot; requestsMade and usdSpentTotal are the grant-meter totals after the completed run (usdSpentTotal includes the 12 baseline chat calls whose per-call cost the gateway does not report in responses; usdJevPerCallCostSum sums only the costs reported in Jev responses)."
+  },
+  "integration": {
+    "exactAppProtocol": "failed",
+    "notes": [
+      "exact classifyIntent replay at the native TypeSafe path -> HTTP 404: {\"error\": {\"message\": \"The requested resource was not found: /v1/typesafe/v1/systemone\", \"type\": \"not_found_error\", \"param\": null, \"code\": \"not_found_error\"}}",
+      "the app's exact wire format (TypeSafe System One: state + questions dict with choice/noul) was NOT accepted by the scoped gateway: native path and decisions endpoint both rejected it (decisions endpoint: HTTP 400: {\"error\": {\"message\": \"input: Invalid input: expected string, received undefined\", \"type\": \"invalid_request_error\", \"param\": \"input\", \"code\": \"invalid_request_error\"}}). This is a limitation of the scoped Keysrs gateway (OpenAI-compatible surface), not of Vercel: Vercel's official docs serve the app's exact format at POST https://ai-gateway.vercel.sh/typesafe/v1/systemone with model typesafe-ai/jev, so the app with a real Vercel key needs only the Jev URL, model id, and key in its AI settings (a settings change, not a code change).",
+      "integration is scored separately from model quality: the scored Jev calls use the documented OpenAI-compatible Decisions format, which the gateway does serve.",
+      "documented OpenAI-compatible decisions format works (answers: category=defend confidence=0.98 achieves probability=0.78); scored Jev calls use it.",
+      "app default model id 'typesafe/jev-1.13' -> HTTP 404: {\"error\": {\"message\": \"Model 'typesafe/jev-1.13' not found\", \"type\": \"model_not_found\", \"param\": {\"modelId\": \"typesafe/jev-1.13\"}}} \u2014 the app ships OpenRouter defaults (URL and model id), so using this provider requires changing the Jev URL and model in the app's AI settings (config, not code)."
+    ]
+  },
+  "results": [
+    {
+      "caseId": "quiz-01",
+      "statementType": "clear-paraphrase",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 424,
+      "retries": 0,
+      "category": "defend",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 0.98,
+      "achievesProbability": 0.81,
+      "usage": {
+        "input_tokens": 560,
+        "output_tokens": 115,
+        "total_tokens": 675,
+        "costUsd": 2.352e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-01",
+      "statementType": "clear-paraphrase",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1077,
+      "retries": 0,
+      "category": "defend",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 280,
+        "completion_tokens": 14,
+        "total_tokens": 294
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-02",
+      "statementType": "beginner-phrasing",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 356,
+      "retries": 0,
+      "category": "castle",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 1,
+      "achievesProbability": 0.96,
+      "usage": {
+        "input_tokens": 569,
+        "output_tokens": 114,
+        "total_tokens": 683,
+        "costUsd": 2.3898e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-02",
+      "statementType": "beginner-phrasing",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 882,
+      "retries": 0,
+      "category": "castle",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 13,
+        "total_tokens": 299
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-03",
+      "statementType": "two-goal",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 866,
+      "retries": 0,
+      "category": "develop",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": null,
+      "confidence": 1,
+      "achievesProbability": 0.89,
+      "usage": {
+        "input_tokens": 583,
+        "output_tokens": 114,
+        "total_tokens": 697,
+        "costUsd": 2.4486e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-03",
+      "statementType": "two-goal",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1217,
+      "retries": 0,
+      "category": "develop",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": null,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 303,
+        "completion_tokens": 13,
+        "total_tokens": 316
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-04",
+      "statementType": "clear-paraphrase",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 400,
+      "retries": 0,
+      "category": "trade",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 1,
+      "achievesProbability": 0.79,
+      "usage": {
+        "input_tokens": 577,
+        "output_tokens": 114,
+        "total_tokens": 691,
+        "costUsd": 2.4234e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-04",
+      "statementType": "clear-paraphrase",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1201,
+      "retries": 0,
+      "category": "trade",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 13,
+        "total_tokens": 310
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-05",
+      "statementType": "beginner-phrasing+misspelling",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 387,
+      "retries": 0,
+      "category": "winMaterial",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 1,
+      "achievesProbability": 0.96,
+      "usage": {
+        "input_tokens": 584,
+        "output_tokens": 116,
+        "total_tokens": 700,
+        "costUsd": 2.4528e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-05",
+      "statementType": "beginner-phrasing+misspelling",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1229,
+      "retries": 0,
+      "category": "winMaterial",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 304,
+        "completion_tokens": 14,
+        "total_tokens": 318
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-06",
+      "statementType": "negative-goal",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 389,
+      "retries": 0,
+      "category": "defend",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 0.98,
+      "achievesProbability": 0.78,
+      "usage": {
+        "input_tokens": 576,
+        "output_tokens": 115,
+        "total_tokens": 691,
+        "costUsd": 2.4192e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-06",
+      "statementType": "negative-goal",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 958,
+      "retries": 0,
+      "category": "defend",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 14,
+        "total_tokens": 309
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-07",
+      "statementType": "misidentified-goal",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 445,
+      "retries": 0,
+      "category": "attack",
+      "achieves": false,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 0.99,
+      "achievesProbability": 0.04,
+      "usage": {
+        "input_tokens": 568,
+        "output_tokens": 114,
+        "total_tokens": 682,
+        "costUsd": 2.3856e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-07",
+      "statementType": "misidentified-goal",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1083,
+      "retries": 0,
+      "category": "attack",
+      "achieves": false,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 13,
+        "total_tokens": 299
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-08",
+      "statementType": "clear-paraphrase",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 367,
+      "retries": 0,
+      "category": "kingAttack",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 0.99,
+      "achievesProbability": 0.94,
+      "usage": {
+        "input_tokens": 566,
+        "output_tokens": 116,
+        "total_tokens": 682,
+        "costUsd": 2.3772e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-08",
+      "statementType": "clear-paraphrase",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 935,
+      "retries": 0,
+      "category": "kingAttack",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 14,
+        "total_tokens": 300
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-09",
+      "statementType": "clear-paraphrase",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 386,
+      "retries": 0,
+      "category": "center",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 1,
+      "achievesProbability": 0.94,
+      "usage": {
+        "input_tokens": 565,
+        "output_tokens": 114,
+        "total_tokens": 679,
+        "costUsd": 2.373e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-09",
+      "statementType": "clear-paraphrase",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 769,
+      "retries": 0,
+      "category": "center",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 285,
+        "completion_tokens": 13,
+        "total_tokens": 298
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-10",
+      "statementType": "beginner-phrasing",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 413,
+      "retries": 0,
+      "category": "pawnPush",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 1,
+      "achievesProbability": 0.96,
+      "usage": {
+        "input_tokens": 557,
+        "output_tokens": 117,
+        "total_tokens": 674,
+        "costUsd": 2.3394e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-10",
+      "statementType": "beginner-phrasing",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1043,
+      "retries": 0,
+      "category": "pawnPush",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 14,
+        "total_tokens": 290
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-11",
+      "statementType": "misspelling",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 368,
+      "retries": 0,
+      "category": "develop",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": 0.81,
+      "achievesProbability": 0.86,
+      "usage": {
+        "input_tokens": 556,
+        "output_tokens": 114,
+        "total_tokens": 670,
+        "costUsd": 2.3352e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-11",
+      "statementType": "misspelling",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 1372,
+      "retries": 0,
+      "category": "develop",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": true,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 13,
+        "total_tokens": 289
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-12",
+      "statementType": "uncertainty",
+      "model": "typesafe-ai/jev",
+      "httpStatus": 200,
+      "latencyMs": 430,
+      "retries": 0,
+      "category": "improve",
+      "achieves": false,
+      "categoryCorrect": true,
+      "achievementCorrect": null,
+      "confidence": 1,
+      "achievesProbability": 0.36,
+      "usage": {
+        "input_tokens": 567,
+        "output_tokens": 115,
+        "total_tokens": 682,
+        "costUsd": 2.3814e-05
+      },
+      "error": null
+    },
+    {
+      "caseId": "quiz-12",
+      "statementType": "uncertainty",
+      "model": "openai/gpt-4.1-mini",
+      "httpStatus": 200,
+      "latencyMs": 935,
+      "retries": 0,
+      "category": "improve",
+      "achieves": true,
+      "categoryCorrect": true,
+      "achievementCorrect": null,
+      "confidence": null,
+      "achievesProbability": null,
+      "usage": {
+        "prompt_tokens": 282,
+        "completion_tokens": 14,
+        "total_tokens": 296
+      },
+      "error": null
+    }
+  ],
+  "limitations": [
+    "player_said strings are synthetic statements designed for this evaluation; they are NOT the user's actual words or intentions.",
+    "Ground truth (expected.acceptedCategories / expected.achieves) is human-designed from the engine facts (chess-coach review --json) using the Swift IdeaCategory mapping in ios/MeowChess/Models.swift; it is not a blind copy of the engine idea list.",
+    "Categories are the Meow Chess quiz categories: attack, kingAttack, winMaterial, trade, defend, develop, castle, center, pawnPush, improve (pin/fork=>attack, check=>kingAttack, capture=>winMaterial, prevent/save_piece=>defend, prepare_castle=>castle, other=>improve).",
+    "Intent is judged from the statement alone (even when the move did something else); achieves is judged from the engine facts about what the move does. The two are scored separately.",
+    "ambiguous cases (two-goal quiz-03, uncertain quiz-12) accept any category in acceptedCategories and are excluded from the headline accuracy number.",
+    "Latency is a single sequential sample per case (n=12 per model); treat differences as indicative, not significant.",
+    "player_said statements are synthetic paraphrases written for this evaluation, not the user's actual words.",
+    "Ambiguous cases (two-goal quiz-03, uncertain quiz-12) accept either category in their accepted set and are excluded from headline accuracy.",
+    "Cost is recorded only when the gateway reported it in the response; no price was estimated or fabricated.",
+    "Jev was scored through the documented OpenAI-compatible Decisions format (input + choice/predicate questions), because the scoped Keysrs gateway serves only the OpenAI-compatible surface; Vercel serves the app's exact TypeSafe format directly."
+  ],
+  "readiness": {
+    "openaiBaseFound": true,
+    "chatModelsListed": 415,
+    "jevListed": true,
+    "preferredBaselineListed": true
+  },
+  "aggregates": {
+    "typesafe-ai/jev": {
+      "requests": 12,
+      "httpOk": 12,
+      "categoryUnambiguousScored": 10,
+      "categoryUnambiguousCorrect": 10,
+      "categoryAmbiguousScored": 2,
+      "categoryAmbiguousCorrect": 2,
+      "achievementScored": 10,
+      "achievementCorrect": 10,
+      "latencyMeanMs": 436,
+      "latencyMedianMs": 394,
+      "latencyMinMs": 356,
+      "latencyMaxMs": 866,
+      "parseOrSchemaFailures": 0,
+      "costUsdReported": 0.000287
+    },
+    "openai/gpt-4.1-mini": {
+      "requests": 12,
+      "httpOk": 12,
+      "categoryUnambiguousScored": 10,
+      "categoryUnambiguousCorrect": 10,
+      "categoryAmbiguousScored": 2,
+      "categoryAmbiguousCorrect": 2,
+      "achievementScored": 10,
+      "achievementCorrect": 10,
+      "latencyMeanMs": 1058,
+      "latencyMedianMs": 1060,
+      "latencyMinMs": 769,
+      "latencyMaxMs": 1372,
+      "parseOrSchemaFailures": 0,
+      "costUsdReported": null
+    }
+  },
+  "gatewayCalls": [
+    [
+      "GET",
+      "/models",
+      200,
+      828
+    ],
+    [
+      "POST",
+      "/typesafe/v1/systemone",
+      404,
+      202
+    ],
+    [
+      "POST",
+      "/decisions",
+      400,
+      225
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      1191
+    ],
+    [
+      "POST",
+      "/decisions",
+      404,
+      247
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      424
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1077
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      356
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      882
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      866
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1217
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      400
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1201
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      387
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1229
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      389
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      958
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      445
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1083
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      367
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      935
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      386
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      769
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      413
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1043
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      368
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      1372
+    ],
+    [
+      "POST",
+      "/decisions",
+      200,
+      430
+    ],
+    [
+      "POST",
+      "/chat/completions",
+      200,
+      935
+    ]
+  ]
+}
